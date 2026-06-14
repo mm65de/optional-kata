@@ -1,21 +1,16 @@
 package de.mm65;
 
-public record Person(String firstName, String lastName) {
+import java.util.Optional;
+
+public record Person(Optional<String> firstName, Optional<String> lastName) {
+
+    public Person(final String firstName, final String lastName) {
+        this(Optional.ofNullable(firstName), Optional.ofNullable(lastName));
+    }
 
     public String displayName() {
-        if  (firstName == null) {
-            if  (lastName == null) {
-                return "<unnamed>";
-            } else  {
-                return "Mr./Ms. " + lastName;
-            }
-        } else {
-            if  (lastName == null) {
-                return firstName;
-            }  else  {
-                return firstName + " " + lastName;
-            }
-        }
+        return firstName.map(fn -> lastName.map(ln -> fn + " " + ln).orElse(fn))
+                .orElse(lastName.map(ln -> "Mr./Ms. " + ln).orElse("<unnamed>"));
     }
 
 }
