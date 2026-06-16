@@ -10,4 +10,4 @@ Instead of the junit test you can also just execute the main class `Main`.
 
 ### Requirements
 
-1. Java 14 or higher.
+1. Java 14 or higher. (It's because of the  `record` in class `Person`. The class `Optional` was already introduced by Java 8.)
